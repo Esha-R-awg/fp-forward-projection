@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+*.pyc
+data/
+chest_xray/
+OCT2017/
+bp_test.csv

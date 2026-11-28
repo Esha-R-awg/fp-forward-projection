@@ -1,0 +1,7 @@
+task,N,variant,mean_diff_vs_base,wilcoxon_p
+fmnist,full,RF,-0.004889848148148117,0.25
+fmnist,full,FP + Stream-Ridge,0.0018172703703702349,0.25
+fmnist,full,FP + Joint,-0.00020347037037045843,0.75
+fmnist,full,FP + Joint + Stream-Ridge,0.0016913185185184105,0.25
+fmnist,full,FP + Joint + Stream-Ridge + Ensemble (E=5),0.0052196777777777275,0.25
+fmnist,full,BP (reference),0.007150842592592428,0.25

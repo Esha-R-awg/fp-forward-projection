@@ -1,0 +1,9 @@
+,test_auc,test_auc,test_acc,test_acc
+,mean,std,mean,std
+variant,,,,
+RF,0.697,0.1638,0.6483,0.1295
+FP (base),0.9465,0.0596,0.8725,0.0813
+FP + Stream-Ridge,0.9974,0.0041,0.9817,0.0153
+FP + Joint,0.8595,0.2022,0.7983,0.2063
+FP + Joint + Stream-Ridge,0.9933,0.0012,0.9617,0.0014
+FP + Joint + Stream-Ridge + Ensemble (E=5),0.9997,0.0003,0.99,0.0025

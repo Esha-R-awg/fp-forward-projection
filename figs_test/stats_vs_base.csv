@@ -1,0 +1,31 @@
+task,N,variant,mean_diff_vs_base,wilcoxon_p
+synthetic,5,RF,-0.1960083333333333,0.5
+synthetic,5,FP + Stream-Ridge,0.04980000000000003,0.25
+synthetic,5,FP + Joint,-0.1443916666666667,0.25
+synthetic,5,FP + Joint + Stream-Ridge,-0.22992500000000005,0.25
+synthetic,5,FP + Joint + Stream-Ridge + Ensemble (E=5),0.09163333333333339,0.5
+synthetic,10,RF,-0.2394416666666667,0.25
+synthetic,10,FP + Stream-Ridge,0.09997499999999997,0.25
+synthetic,10,FP + Joint,-0.0071000000000000325,1.0
+synthetic,10,FP + Joint + Stream-Ridge,0.02640833333333333,0.75
+synthetic,10,FP + Joint + Stream-Ridge + Ensemble (E=5),0.09031666666666664,0.25
+synthetic,20,RF,-0.24440833333333337,0.25
+synthetic,20,FP + Stream-Ridge,0.057599999999999985,0.25
+synthetic,20,FP + Joint,-0.18839166666666665,0.25
+synthetic,20,FP + Joint + Stream-Ridge,-0.04679999999999999,0.75
+synthetic,20,FP + Joint + Stream-Ridge + Ensemble (E=5),0.06260833333333334,0.25
+synthetic,30,RF,-0.22074166666666672,0.25
+synthetic,30,FP + Stream-Ridge,0.06909166666666662,0.25
+synthetic,30,FP + Joint,0.011391666666666614,0.75
+synthetic,30,FP + Joint + Stream-Ridge,0.06573333333333331,0.25
+synthetic,30,FP + Joint + Stream-Ridge + Ensemble (E=5),0.06913333333333331,0.25
+synthetic,40,RF,-0.21998333333333334,0.25
+synthetic,40,FP + Stream-Ridge,0.022208333333333313,0.25
+synthetic,40,FP + Joint,-0.11347499999999999,0.5
+synthetic,40,FP + Joint + Stream-Ridge,-0.05069999999999997,1.0
+synthetic,40,FP + Joint + Stream-Ridge + Ensemble (E=5),0.052466666666666696,0.25
+synthetic,50,RF,-0.24948333333333336,0.25
+synthetic,50,FP + Stream-Ridge,0.05096666666666668,0.25
+synthetic,50,FP + Joint,-0.08699999999999997,1.0
+synthetic,50,FP + Joint + Stream-Ridge,0.04688333333333335,0.25
+synthetic,50,FP + Joint + Stream-Ridge + Ensemble (E=5),0.053225,0.25
