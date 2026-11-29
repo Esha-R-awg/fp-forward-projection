@@ -1,0 +1,5 @@
+task,N_per_class,rep,variant,train_auc,test_auc,train_acc,test_acc,fit_time_s
+synthetic,5,0,BP (fixed 50 ep),1.0,0.9575750000000001,1.0,0.5,1.1471836566925049
+synthetic,5,1,BP (fixed 50 ep),1.0,0.9447749999999999,1.0,0.61,0.29320216178894043
+synthetic,10,0,BP (fixed 50 ep),1.0,0.6014,1.0,0.5625,0.76766037940979
+synthetic,10,1,BP (fixed 50 ep),1.0,0.99575,1.0,0.94,0.6702835559844971

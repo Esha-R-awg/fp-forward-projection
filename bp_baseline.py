@@ -30,20 +30,28 @@ def mlp(K, d=784, w=1000):
                          nn.Linear(w, w), nn.ReLU(), nn.Linear(w, K))
 
 
-def train_bp(model, Xtr, ytr, lr, patience, max_ep=200, bs=32, seed=0):
+def train_bp(model, Xtr, ytr, lr, patience, max_ep=200, bs=32, seed=0, fixed_epochs=0):
+    """Early-stopped training (default) or, if fixed_epochs>0, training on ALL samples for a fixed number
+    of epochs with no validation split (a fairer baseline when N is tiny)."""
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
-    idx = rng.permutation(len(Xtr)); nv = max(2, int(0.2 * len(idx)))
-    va, tr = idx[:nv], idx[nv:]
+    idx = rng.permutation(len(Xtr))
+    if fixed_epochs > 0:
+        tr, va, max_ep = idx, idx[:0], fixed_epochs
+    else:
+        nv = max(2, int(0.2 * len(idx))); va, tr = idx[:nv], idx[nv:]
     X = torch.tensor(Xtr, dtype=torch.float32, device=dev); y = torch.tensor(ytr, device=dev)
     model.to(dev); opt = torch.optim.Adam(model.parameters(), lr=lr); lossf = nn.CrossEntropyLoss()
     best, bad, state = 1e9, 0, None
     for ep in range(max_ep):
         model.train()
-        for i in range(0, len(tr), bs):
-            b = torch.tensor(rng.permutation(tr)[i:i + bs]) if False else torch.tensor(tr[i:i + bs])
+        order = rng.permutation(tr)                      # reshuffle every epoch
+        for i in range(0, len(order), bs):
+            b = torch.tensor(order[i:i + bs])
             if len(b) < 2: continue
             opt.zero_grad(); lossf(model(X[b]), y[b]).backward(); opt.step()
+        if fixed_epochs > 0:
+            continue
         model.eval()
         with torch.no_grad():
             vl = lossf(model(X[va]), y[va]).item()
@@ -51,7 +59,8 @@ def train_bp(model, Xtr, ytr, lr, patience, max_ep=200, bs=32, seed=0):
         else:
             bad += 1
             if bad >= patience: break
-    model.load_state_dict(state)
+    if state is not None:
+        model.load_state_dict(state)
     return model
 
 
@@ -68,6 +77,8 @@ if __name__ == "__main__":
     ap.add_argument("--data_dir"); ap.add_argument("--ns", type=int, nargs="+", default=[5, 10, 20, 30, 40, 50])
     ap.add_argument("--reps", type=int, default=10); ap.add_argument("--size", type=int, default=128)
     ap.add_argument("--blocks", type=int, default=3); ap.add_argument("--out", required=True)
+    ap.add_argument("--lr", type=float, default=1e-4); ap.add_argument("--fixed_epochs", type=int, default=0)
+    ap.add_argument("--name", default="BP (reference)")
     a = ap.parse_args(); rows = []
     if a.task == "fmnist":
         (Xtr, ytr), (Xte, yte), K = load_fmnist()
@@ -90,8 +101,8 @@ if __name__ == "__main__":
                 else:
                     sel = np.concatenate([rng.choice(np.where(yall == c)[0], N, replace=False) for c in range(K)])
                     Xtr, ytr = bank.load(ptr[sel]), yall[sel]
-                t = time.time(); m = train_bp(cnn(K, a.blocks), Xtr, ytr, 1e-4, 10, bs=16, seed=rep); ft = time.time() - t
+                t = time.time(); m = train_bp(cnn(K, a.blocks), Xtr, ytr, a.lr, 10, bs=16, seed=rep, fixed_epochs=a.fixed_epochs); ft = time.time() - t
                 au, ac = metrics(scores(m, Xte), yte); tau, tac = metrics(scores(m, Xtr), ytr)
-                rows.append(dict(task=a.task, N_per_class=N, rep=rep, variant="BP (reference)", train_auc=tau, test_auc=au,
+                rows.append(dict(task=a.task, N_per_class=N, rep=rep, variant=a.name, train_auc=tau, test_auc=au,
                                  train_acc=tac, test_acc=ac, fit_time_s=ft))
                 pd.DataFrame(rows).to_csv(a.out, index=False); print(rows[-1], flush=True)
